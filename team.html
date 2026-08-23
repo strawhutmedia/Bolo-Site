@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team &mdash; Bolo Media</title>
+    <meta name="description" content="The team behind Bolo Media: Ryan Tillotson, Alex Wall, and William Sterling.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-team">
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-wordmark">Bolo Media</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="press.html">Press</a></li>
+                <li><a href="team.html" class="active">Team</a></li>
+                <!-- Interim: pointing at That Friend's IMDb & Instagram until Bolo has its own -->
+                <li class="nav-ext"><a href="https://www.imdb.com/title/tt33041195/" target="_blank" rel="noopener">IMDb</a></li>
+                <li class="nav-ext"><a href="https://www.instagram.com/thatfriendmovie" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page">
+            <h1 class="page-title"><span class="page-title-tilt page-title-tilt-mint">The Team</span></h1>
+            <p class="page-intro">Three people. One production company. At least one bolo tie.</p>
+
+            <div class="team-list">
+
+                <div class="team-member team-sky">
+                    <img src="assets/team/ryan-tillotson.jpg" alt="Ryan Tillotson" class="team-photo" style="object-position: 50% 22%;">
+                    <h2 class="team-name">Ryan Tillotson</h2>
+                    <p class="team-role">Producer</p>
+                    <p class="team-bio">Ryan is the founder and CEO of acclaimed podcast house Straw Hut Media, which partners with Hulu, Netflix, Universal, and Rotten Tomatoes, among others. He produced &ldquo;That Friend,&rdquo; Bolo&rsquo;s first feature.
+                        <span class="bio-wink">Hat company by day, tie company by night.</span>
+                    </p>
+                    <div class="team-links">
+                        <!-- Swap for an exact IMDb profile URL when handy -->
+                        <a href="https://www.imdb.com/find/?q=Ryan%20Tillotson&s=nm" target="_blank" rel="noopener">IMDb &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="team-member team-pink">
+                    <img src="assets/team/alex-wall.jpg" alt="Alex Wall" class="team-photo" style="object-position: 50% 24%;">
+                    <h2 class="team-name">Alex Wall</h2>
+                    <p class="team-role">Writer &middot; Director &middot; Producer</p>
+                    <p class="team-bio">&ldquo;That Friend&rdquo; is Alex&rsquo;s debut feature. His collaborations with Will Sterling have placed and been featured in the Academy Nicholl Fellowships, Austin Film Festival, Newport Beach Film Festival, Paris International Film Festival, and BlueCat. He edits and produces unscripted television for HBO, MAX, NBC, A&amp;E, and Netflix.
+                        <span class="bio-wink">Also appears in the film as Baby Henry. It&rsquo;s a long story.</span>
+                    </p>
+                    <div class="team-links">
+                        <a href="https://www.imdb.com/find/?q=Alex%20Wall&s=nm" target="_blank" rel="noopener">IMDb &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="team-member team-butter">
+                    <img src="assets/team/william-sterling.jpg" alt="William Sterling" class="team-photo" style="object-position: 30% 14%;">
+                    <h2 class="team-name">William Sterling</h2>
+                    <p class="team-role">Writer &middot; Director &middot; Producer</p>
+                    <p class="team-bio">&ldquo;That Friend&rdquo; is the second feature from Will, whose work blends sharp comedy with strong emotional undercurrents. His meta-comedy &ldquo;A Cell Phone Movie&rdquo; was nominated for Best Debut Feature at Raindance 2025, and his debut novel &ldquo;Fame by Misadventure&rdquo; won Best Fiction at the 2024 National Indie Excellence Awards.
+                        <span class="bio-wink">Also appears in the film as Pastor Kevin. Bolo tie enthusiast.</span>
+                    </p>
+                    <div class="team-links">
+                        <a href="https://www.imdb.com/find/?q=Will%20Sterling&s=nm" target="_blank" rel="noopener">IMDb &#8599;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="press.html">Press</a>
+            <a href="team.html">Team</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Bolo Productions, LLC. All rights reserved.
+            <span class="footer-wink">The tie is load-bearing.</span>
+        </p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        hamburger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navLinks.classList.toggle('open'); }
+        });
+    </script>
+</body>
+</html>
