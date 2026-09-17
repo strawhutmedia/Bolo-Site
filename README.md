@@ -1,16 +1,50 @@
 # Bolo Media — Website
 
-Fun, light-gray branding site for Bolo Productions, LLC ("Bolo Media").
-Pure static HTML/CSS/JS — no frameworks, no build step, no dependencies.
+**Live at [https://www.bolo.media](https://www.bolo.media)** (bare `bolo.media`
+redirects there, HTTPS enforced everywhere). Fun, Palm Springs–pastel branding
+site for Bolo Productions, LLC — pure static HTML/CSS/JS, no frameworks, no
+build step.
 
-The logo is a sign hanging from a bolo tie, so on the homepage it sways.
-Hover it and it sways harder.
+## Hosting & deployment (read before editing)
+
+- **Host:** GitHub Pages, from this repo.
+- **Served branch: `gh-pages`.** `main` is the source of truth and the two
+  are kept identical. **Content changes must land on BOTH branches** (edit
+  `main`, then merge/fast-forward `gh-pages`) or the live site won't update.
+- **`CNAME` file** (contains `www.bolo.media`) binds the custom domain —
+  never delete or edit it, or the domain detaches from the site.
+- **Enforce HTTPS** is enabled in Settings → Pages. Each HTML page also has
+  a one-line inline script bouncing any plain-http visit to https.
+- Deploys are automatic: push to `gh-pages` → live in ~30–60 seconds.
+
+## DNS (GoDaddy is registrar and DNS host for bolo.media)
+
+| Record | Host | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (GitHub Pages) |
+| CNAME | `www` | `strawhutmedia.github.io` |
+
+GitHub serves the bare domain and 301s it to `www`. Don't change these
+records unless moving hosts.
+
+## Structure
+
+```
+index.html      Home — swinging bolo-tie logo, hover sparkles,
+                click = boing + confetti, ticker marquee
+press.html      Press — festival banner + tilted news cards
+team.html       Team — Ryan Tillotson, Alex Wall, William Sterling
+style.css       Shared stylesheet (all pages)
+assets/         Logo variants, favicon, team headshots (web-sized)
+Dockerfile      Legacy artifact from a decommissioned Railway experiment;
+                unused by GitHub Pages, harmless to keep or delete
+```
 
 ## Brand
 
 Palm Springs pastels; the logo's charcoal/gray is used as **trim only**
-(borders, outlines, hard shadows). (Palette deliberately avoids the
-teal/coral/mustard family.)
+(borders, outlines, hard shadows). Palette deliberately avoids the
+teal/coral/mustard family (too close to "A Cell Phone Movie").
 
 - **Desert sand** `#faf4ec` — page background
 - **Flamingo pink** `#f6b8c8` — hero circle, title plaques
@@ -19,52 +53,34 @@ teal/coral/mustard family.)
 - **Trim charcoal** `#3a3430` / **White** `#ffffff` — ink, borders, cards
 
 Fonts (Google Fonts): **Oswald** (display — matches the logo's condensed
-gothic letterforms) + **Nunito Sans** (body — Avenir stand-in, per the
-logo package report)
+gothic letterforms) + **Nunito Sans** (body — Avenir stand-in, per the logo
+package report). Logo source files: Dropbox
+`/Straw Hut Team Folder/2_CLIENTS/BOLO/Branding/BoloMedia_Logo_Folder/`.
 
 Fun & motion (all vanilla, no libraries; everything respects
 `prefers-reduced-motion`):
 
 - The logo sways; hovering makes it sway harder **and sprinkle stars**
 - Clicking it does a squash-and-stretch boing + fires pastel confetti
-- Cards pop in as they scroll into view (CSS scroll-driven animations,
-  `animation-timeline: view()` — graceful no-op in older browsers)
-- Page-to-page navigation crossfades (View Transitions API,
-  `@view-transition` — ditto)
+- Cards pop in on scroll (CSS `animation-timeline: view()`, graceful no-op
+  in older browsers); page navigation crossfades (View Transitions API)
 - The ticker pauses on hover so it can actually be read
 
-## Structure
+## Open TODOs
 
-```
-bolo-media/
-├── index.html      Home — swinging logo, tagline, ticker marquee
-├── press.html      Press — festival banner + news cards
-├── team.html       Team — Ryan Tillotson, Alex Wall, William Sterling
-├── style.css       Shared stylesheet (all pages)
-└── assets/
-    ├── bolo-logo.png           solid logo, open clasp (primary)
-    ├── bolo-logo-alt.png       solid logo, filled clasp
-    ├── bolo-logo-outline.png   outline variant
-    ├── favicon.svg             tiny hand-drawn bolo-sign favicon
-    └── team/                   headshots (resized for web)
-```
+- **Team IMDb buttons** use IMDb name-search URLs — swap for exact
+  `imdb.com/name/nm…` profile links when available.
+- **Nav IMDb/Instagram** point at That Friend's pages as an interim — swap
+  for Bolo's own accounts when they exist.
+- **Press list** is seeded with That Friend's Tribeca 2026 coverage — add
+  new items as they land.
 
-Logo source: Dropbox `/Straw Hut Team Folder/2_CLIENTS/BOLO/Branding/BoloMedia_Logo_Folder/`
+## History
 
-## Moving to its own repo
-
-This folder is fully self-contained (relative paths only). To move it to a
-dedicated repo:
-
-1. Create the new repo (e.g. `strawhutmedia/bolo-media`).
-2. Copy the contents of this folder to the repo root.
-3. Enable GitHub Pages (Settings → Pages → deploy from `main`, root).
-4. Add a `CNAME` file containing the custom domain, and add an empty
-   `.nojekyll` file.
-
-## Loose ends
-
-- **Nav IMDb/Instagram** currently point at That Friend's pages as an
-  interim; swap for Bolo's own accounts when they exist.
-- **Team IMDb links** use IMDb name-search URLs; swap for exact
-  `imdb.com/name/nm…` profile URLs when handy.
+Built August 2026. Design evolved dark-prestige → saturated candy-pop →
+**pastel (final)**. First deployed via Railway (custom-domain routing proved
+broken on Railway's side; that project was deleted), then moved here to
+GitHub Pages per the original brief. The domain previously hosted a Wix site
+(cancelled); nameservers were moved from Wix back to GoDaddy during launch.
+Pre-history lives in `strawhutmedia/ThatFriend`, branch
+`claude/bolo-media-website-nei6qt`, folder `bolo-media/` (now legacy).
